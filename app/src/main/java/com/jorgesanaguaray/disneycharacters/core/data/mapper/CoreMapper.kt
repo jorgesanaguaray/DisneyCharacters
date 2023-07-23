@@ -9,9 +9,21 @@ import com.jorgesanaguaray.disneycharacters.core.data.remote.dto.CharacterDto
  */
 
 fun CharacterDto.toDatabase(): CharacterEntity {
-    return CharacterEntity(name = name)
+
+    return CharacterEntity(
+        id = _id,
+        name = name,
+        image = imageUrl
+    )
+
 }
 
 fun CharacterEntity.toDomain(): Character {
-    return Character(name = name)
+
+    return Character(
+        id = id,
+        name = name,
+        image = image
+    )
+
 }

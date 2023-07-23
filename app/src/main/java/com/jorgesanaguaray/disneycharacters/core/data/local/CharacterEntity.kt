@@ -10,8 +10,9 @@ import androidx.room.PrimaryKey
 @Entity
 data class CharacterEntity(
 
-    @PrimaryKey(autoGenerate = true)
-    val id: Int? = null,
-    val name: String
+    @PrimaryKey
+    val id: Int,
+    val name: String,
+    val image: String
 
 )

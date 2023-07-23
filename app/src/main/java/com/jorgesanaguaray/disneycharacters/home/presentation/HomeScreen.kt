@@ -1,15 +1,19 @@
 package com.jorgesanaguaray.disneycharacters.home.presentation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.jorgesanaguaray.disneycharacters.home.presentation.components.HomeCharacterItem
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.jorgesanaguaray.disneycharacters.R
+import com.jorgesanaguaray.disneycharacters.home.presentation.components.HomeCharacterColumn
+import com.jorgesanaguaray.disneycharacters.home.presentation.components.HomeHeader
 
 /**
  * Created by Jorge Sanaguaray
@@ -18,14 +22,18 @@ import com.jorgesanaguaray.disneycharacters.home.presentation.components.HomeCha
 @Composable
 fun HomeScreen(
     homeViewModel: HomeViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: (Int) -> Unit
 ) {
 
     val homeState = homeViewModel.homeState
 
     if (homeState.isLoading) {
 
-        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier.fillMaxSize()
+        ) {
             CircularProgressIndicator()
         }
 
@@ -33,12 +41,19 @@ fun HomeScreen(
 
     if (homeState.characters.isNotEmpty()) {
 
-        LazyColumn(modifier = modifier.fillMaxWidth()) {
+        Column(modifier = modifier.fillMaxSize()) {
 
-            items(homeState.characters) {
+            HomeHeader(
+                title = stringResource(id = R.string.app_name),
+                modifier = Modifier.padding(16.dp)
+            )
 
-                HomeCharacterItem(character = it, modifier = modifier)
+            Divider()
 
+            HomeCharacterColumn(
+                homeViewModel = homeViewModel
+            ) {
+                onClick(it)
             }
 
         }
