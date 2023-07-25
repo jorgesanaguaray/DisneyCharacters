@@ -18,4 +18,7 @@ interface CharacterDao {
     @Query("SELECT * FROM CharacterEntity")
     suspend fun getCharacters(): List<CharacterEntity>
 
+    @Query("SELECT * FROM CharacterEntity WHERE id = :id")
+    suspend fun getCharacterById(id: Int): CharacterEntity
+
 }

@@ -1,4 +1,4 @@
-package com.jorgesanaguaray.disneycharacters.home.presentation.components
+package com.jorgesanaguaray.disneycharacters.core.presentation.component
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
  */
 
 @Composable
-fun HomeHeader(
+fun CoreHeader(
     title: String,
     modifier: Modifier = Modifier
 ) {

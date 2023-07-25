@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jorgesanaguaray.disneycharacters.R
-import com.jorgesanaguaray.disneycharacters.home.presentation.components.HomeCharacterColumn
-import com.jorgesanaguaray.disneycharacters.home.presentation.components.HomeHeader
+import com.jorgesanaguaray.disneycharacters.core.presentation.component.CoreHeader
+import com.jorgesanaguaray.disneycharacters.home.presentation.component.HomeCharacterColumn
 
 /**
  * Created by Jorge Sanaguaray
@@ -43,7 +43,7 @@ fun HomeScreen(
 
         Column(modifier = modifier.fillMaxSize()) {
 
-            HomeHeader(
+            CoreHeader(
                 title = stringResource(id = R.string.app_name),
                 modifier = Modifier.padding(16.dp)
             )

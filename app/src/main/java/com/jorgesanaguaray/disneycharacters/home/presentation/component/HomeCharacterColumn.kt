@@ -1,4 +1,4 @@
-package com.jorgesanaguaray.disneycharacters.home.presentation.components
+package com.jorgesanaguaray.disneycharacters.home.presentation.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
