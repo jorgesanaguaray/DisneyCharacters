@@ -20,7 +20,7 @@ object DetailModule {
 
     @Provides
     @Singleton
-    fun provideRepository(characterDao: CharacterDao): DetailRepository {
+    fun provideDetailRepository(characterDao: CharacterDao): DetailRepository {
         return DetailRepositoryImpl(characterDao)
     }
 

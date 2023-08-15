@@ -18,19 +18,27 @@ class HomeRepositoryImpl(
 
 ) : HomeRepository {
 
-    override suspend fun getCharacters(): List<Character> {
+    override suspend fun getCharacters(): Result<List<Character>> {
 
-        var charactersEntity = characterDao.getCharacters()
+        return try {
 
-        if (charactersEntity.isEmpty()) {
+            var charactersEntity = characterDao.getCharacters()
 
-            getRemoteCharacters()
-            charactersEntity = characterDao.getCharacters()
+            if (charactersEntity.isEmpty()) {
 
-        }
+                getRemoteCharacters()
+                charactersEntity = characterDao.getCharacters()
 
-        return charactersEntity.map {
-            it.toDomain()
+            }
+
+            Result.success(charactersEntity.map {
+                it.toDomain()
+            })
+
+        } catch (e: Exception) {
+
+            Result.failure(e)
+
         }
 
     }

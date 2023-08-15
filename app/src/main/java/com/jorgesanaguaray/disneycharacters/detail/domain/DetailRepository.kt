@@ -8,6 +8,6 @@ import com.jorgesanaguaray.disneycharacters.core.domain.Character
 
 interface DetailRepository {
 
-    suspend fun getCharacterById(id: Int): Character
+    suspend fun getCharacterById(id: Int): Result<Character>
 
 }

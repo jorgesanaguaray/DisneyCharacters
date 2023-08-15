@@ -15,8 +15,17 @@ class DetailRepositoryImpl(
 
 ) : DetailRepository {
 
-    override suspend fun getCharacterById(id: Int): Character {
-        return characterDao.getCharacterById(id).toDomain()
+    override suspend fun getCharacterById(id: Int): Result<Character> {
+
+        return try {
+
+            Result.success(characterDao.getCharacterById(id).toDomain())
+
+        } catch (e: Exception) {
+
+            Result.failure(e)
+
+        }
     }
 
 }

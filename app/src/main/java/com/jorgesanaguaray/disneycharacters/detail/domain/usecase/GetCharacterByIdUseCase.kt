@@ -13,7 +13,7 @@ class GetCharacterByIdUseCase(
 
 ) {
 
-    suspend operator fun invoke(id: Int): Character {
+    suspend operator fun invoke(id: Int): Result<Character> {
         return detailRepository.getCharacterById(id)
     }
 

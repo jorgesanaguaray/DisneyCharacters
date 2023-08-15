@@ -21,7 +21,7 @@ object HomeModule {
 
     @Provides
     @Singleton
-    fun provideRepository(characterApi: CharacterApi, characterDao: CharacterDao): HomeRepository {
+    fun provideHomeRepository(characterApi: CharacterApi, characterDao: CharacterDao): HomeRepository {
         return HomeRepositoryImpl(characterApi, characterDao)
     }
 

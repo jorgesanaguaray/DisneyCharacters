@@ -30,9 +30,13 @@ class HomeViewModel @Inject constructor(
 
             homeState = homeState.copy(isLoading = true)
 
-            val characters = getCharactersUseCase()
+            getCharactersUseCase().onSuccess {
 
-            homeState = homeState.copy(characters = characters, isLoading = false)
+                homeState = homeState.copy(characters = it)
+
+            }.onFailure {}
+
+            homeState = homeState.copy(isLoading = false)
 
         }
 

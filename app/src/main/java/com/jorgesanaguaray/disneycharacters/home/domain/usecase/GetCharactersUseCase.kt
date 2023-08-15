@@ -13,7 +13,7 @@ class GetCharactersUseCase(
 
 ) {
 
-    suspend operator fun invoke(): List<Character> {
+    suspend operator fun invoke(): Result<List<Character>> {
         return homeRepository.getCharacters()
     }
 

@@ -30,9 +30,13 @@ class DetailViewModel @Inject constructor(
 
             detailState = detailState.copy(isLoading = true)
 
-            val character = getCharacterByIdUseCase(id)
+            getCharacterByIdUseCase(id).onSuccess {
 
-            detailState = detailState.copy(character = character, isLoading = false)
+                detailState = detailState.copy(character = it)
+
+            }.onFailure {}
+
+            detailState = detailState.copy(isLoading = false)
 
         }
 
